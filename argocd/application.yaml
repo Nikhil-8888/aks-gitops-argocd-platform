@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: robot-shop-platform
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com
+    targetRevision: main
+    path: helm/robot-shop
+  destination:
+    server: https://default.svc
+    namespace: robot-shop
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
