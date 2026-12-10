@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  registry: acrnikhil8888.azurecr.io
+  pullPolicy: IfNotPresent
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 75
+
+serviceAccount:
+  create: true
+  name: robot-shop-workload-sa
